@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package portfolio;
+
+service PortfolioService {
+  rpc PlaceOrder (PlaceOrderRequest) returns (OrderResponse);
+  rpc GetPortfolio (GetPortfolioRequest) returns (PortfolioResponse);
+  rpc GetOrder (GetOrderRequest) returns (OrderResponse);
+  rpc GetOrders (GetOrdersRequest) returns (GetOrdersResponse);
+}
+
+message PlaceOrderRequest {
+  string userId = 1;
+  string symbol = 2;
+  string side = 3; // BUY or SELL
+  double quantity = 4;
+}
+
+message OrderResponse {
+  string orderId = 1;
+  string userId = 2;
+  string symbol = 3;
+  string side = 4;
+  double quantity = 5;
+  double price = 6;
+  double totalValue = 7;
+  string status = 8; // PENDING, FILLED, REJECTED
+  string rejectReason = 9;
+  string createdAt = 10;
+}
+
+message GetPortfolioRequest {
+  string userId = 1;
+}
+
+message Holding {
+  string symbol = 1;
+  double quantity = 2;
+  double currentPrice = 3;
+  double totalValue = 4;
+}
+
+message PortfolioResponse {
+  string userId = 1;
+  double cash = 2;
+  repeated Holding holdings = 3;
+  double totalValue = 4;
+}
+
+message GetOrderRequest {
+  string orderId = 1;
+}
+
+message GetOrdersRequest {
+  string userId = 1;
+}
+
+message GetOrdersResponse {
+  repeated OrderResponse orders = 1;
+}

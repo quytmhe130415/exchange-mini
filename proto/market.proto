@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package market;
+
+service MarketService {
+  rpc GetSymbols (Empty) returns (SymbolsResponse);
+  rpc GetPrices (Empty) returns (PricesResponse);
+  rpc GetPrice (GetPriceRequest) returns (PriceInfo);
+}
+
+message Empty {}
+
+message Symbol {
+  string symbol = 1;
+  string name = 2;
+  double minQuantity = 3;
+}
+
+message SymbolsResponse {
+  repeated Symbol symbols = 1;
+}
+
+message PriceInfo {
+  string symbol = 1;
+  double price = 2;
+  string currency = 3;
+  string updatedAt = 4;
+}
+
+message PricesResponse {
+  repeated PriceInfo prices = 1;
+}
+
+message GetPriceRequest {
+  string symbol = 1;
+}

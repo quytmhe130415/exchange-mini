@@ -1,0 +1,6 @@
+packages:
+  - 'gateway'
+  - 'market-service'
+  - 'portfolio-service'
+  - 'audit-service'
+  - 'trading-view'

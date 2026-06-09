@@ -1,0 +1,16 @@
+{
+  "name": "tcx-mini-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bootstrap": "pnpm install",
+    "build:all": "pnpm -r build",
+    "test:all": "pnpm --filter portfolio-service test",
+    "dev:gateway": "pnpm --filter api-gateway start:dev",
+    "dev:portfolio": "pnpm --filter portfolio-service start:dev",
+    "dev:market": "pnpm --filter market-service start:dev",
+    "dev:audit": "pnpm --filter audit-service start:dev",
+    "dev:ui": "pnpm --filter trading-view dev",
+    "dev:all": "pnpm --parallel --filter \"*\" start:dev"
+  }
+}
